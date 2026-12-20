@@ -1,6 +1,6 @@
 //! The walk: one observation of an app's accessibility tree (task T4).
 //!
-//! This is `observe()` ported from the pinned reference (`reference/vendor/ax.py:239-389`).
+//! This is `observe()` ported from the pinned reference (`ax.py:239-389`, sha256 `ecef65ff2ed12c9598a5a12379cc3c60756e004b2df1c7652ceab6425c3918fa` in `reference/PINNED.json`; vendored copy retired).
 //! It is the most load-bearing piece of the crate: the decision layer picks an index out of
 //! what this returns, the executor resolves that index back to an element, and the repeat
 //! guard (rule R5) compares its fingerprint. A walk that is subtly wrong is therefore not
@@ -35,7 +35,7 @@
 //!    same node (`ax.py:272-273`), so its `elements_seen` is double the nodes it walked and
 //!    its effective node cap is half of `MAX_NODES`. That is preserved in the reference and
 //!    fixed here, deliberately and with the harness encoding it:
-//!    `scripts/parity --live` asserts `ref.elements_seen == 2 * port.nodes_seen`. Keeping
+//!    the retired `scripts/parity --live` asserted `ref.elements_seen == 2 * port.nodes_seen`. Keeping
 //!    the doubled counter would have reproduced a measurement bug in new code; halving the
 //!    cap silently would have been a divergence nobody could see.
 //!

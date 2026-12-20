@@ -28,8 +28,8 @@ Today it reads an app's accessibility tree and decides whether what you said is 
 
 | Piece | State | Evidence |
 | --- | --- | --- |
-| **Observation** - walk an app's accessibility tree into an indexed element table | **done** | On 2026-09-20 (recorded in [`docs/memory.md`](docs/memory.md), D21), the element tables matched the reference for four apps (Finder, Terminal, PI-Desktop, Notes), measured with `scripts/parity --live`; your results may differ. |
-| **Parity harness** - prove the port matches the reference | **done** | `scripts/parity --capture/--check/--live`; the specification is pinned by hash in `reference/PINNED.json` |
+| **Observation** - walk an app's accessibility tree into an indexed element table | **done** | On 2026-09-20 (recorded in [`docs/memory.md`](docs/memory.md), D21), the element tables matched the reference for four apps (Finder, Terminal, PI-Desktop, Notes), historically measured with `scripts/parity --live` (retired); your results may differ. |
+| **Parity harness** - prove the port matches the reference | **retired** | legacy `scripts/parity` removed (SHA-256 preserved in `reference/PINNED.json`, recoverable at `9a46ac8c`); pinned spec digest and JSON fixtures remain in `reference/` |
 | **Settings** - one file, one command, one menu | **done** | `jev-config`, `jev-config doctor` |
 | **Voice hook** - classify transcript, then forward commands to your configured driver or paste dictation | **done, in daily use** | `scripts/voice-hook` wraps the `jev-voice-hook` binary (`crates/jev-voice`), which decides command vs dictation and then pastes dictation or spawns the configured external driver (not `crates/jev-ax`) |
 | **Execution** - press, write, type into the chosen element | **not yet (T6)** | the walk can observe but not act |
@@ -49,13 +49,9 @@ cargo run --example list_apps -p jev-ax             # the apps a walk can see
 cargo run --example walk -p jev-ax -- --app Finder --json   # one observation, as JSON
 ```
 
-To watch the parity harness compare this implementation against the reference it is ported
-from (needs `pyobjc`, and nothing else):
-
-```bash
-python3 scripts/parity --live Finder \
-  --port-cmd "cargo run --quiet --example walk -p jev-ax -- --app {app} --json"
-```
+The legacy Python parity harness (`scripts/parity`) has been retired (see `reference/PINNED.json`
+and `docs/memory.md` D20/D21 for historical provenance); workspace verification runs via
+`cargo test --locked --workspace`.
 
 ## How it works
 
@@ -112,8 +108,8 @@ python3 scripts/standard-sync --check   # is every copy identical?
 crates/jev-ax/       the accessibility layer: walk.rs (done), execute.rs (T6), attrs.rs, app.rs
 crates/jev-config/   one settings file, the menu, and doctor
 crates/jev-voice/    the hook: decide() is pure, main.rs pastes dictation or spawns the configured external driver
-scripts/             parity, repo-check, standard-sync, voice-hook, usage-check, install-voice-hook.sh
-reference/           the pinned specification, its vendored copy, and parity fixtures
+scripts/             repo-check, standard-sync, voice-hook, usage-check, install-voice-hook.sh
+reference/           the pinned specification metadata and historical parity fixtures
 docs/                prd, architecture, rules, design, tasks, memory, handoff, repo-playbook.html
 docs/spikes/         time-boxed investigations, kept so their measurements can be repeated
 docs/readme/         README assets (Coco Research company mark)
@@ -163,7 +159,6 @@ fresh install and asks for your keys instead of inheriting ours.
 
 | Script | What it does |
 | --- | --- |
-| `scripts/parity` | Runs the reference and the port on the same app and diffs the tables: `--capture`, `--check`, `--live`. Exit 0 same, 1 different, 2 could not run. |
 | `scripts/repo-check` | Audits a repo against the standing standard: required files, credentials, machine paths, docs. |
 | `scripts/standard-sync` | Keeps the playbook byte-identical in every repository, and refuses the two moves that corrupt it. |
 | `scripts/voice-hook` | The file CoCo Voice runs per transcript. Forwards it; all configuration is in the settings file. |

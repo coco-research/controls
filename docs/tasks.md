@@ -27,15 +27,15 @@ The live board. Every PR updates this file.
   explicitly (R3), the addressability rule (R1), returning an `ElementTable`. **At parity on
   four apps**, zero differences: Finder 12/12 elements, Terminal 13/13, PI-Desktop 10/10
   (Electron), Notes 8/8, with identical fingerprints and `ref.nodes_seen == 2 x port` on every
-  one. Evidence: `scripts/parity --live <app>`.
+  one. Historical evidence: `scripts/parity --live <app>` (retired; see D21).
   - The walk's decisions are pure functions outside the `macos` module, so ubuntu CI tests
     them; only the FFI is gated. 18 new tests, 77 in the workspace.
   - `Element` gained `options`, `current_value`, `selected` and `checked`, because parity
     compares an element key by key and the reference emits them. The fingerprint is unchanged.
-- [ ] **T5 - The parity harness** - `scripts/parity`, and the specification is now pinned.
-  - **Done:** the spec is pinned and vendored (`reference/PINNED.json`, `reference/vendor/ax.py`,
-    byte-identical, hash-checked before every run), three modes exist (`--capture`, `--check`,
-    `--live`), and three fixtures are committed. `--check` passes against a real capture: the
+- [ ] **T5 - The parity harness** - `scripts/parity` (retired, sha256 in `reference/PINNED.json`, recoverable at `9a46ac8c`), and the specification is pinned.
+  - **Done:** the spec is pinned (`reference/PINNED.json`, historical sha256 preserved; vendored
+    copy `reference/vendor/ax.py` retired, recoverable at `d74d94d3`), three modes existed (`--capture`, `--check`,
+    `--live`), and three fixtures are committed. `--check` passed against a real capture: the
     reference observed Finder minutes apart and produced an identical table, fingerprint included.
   - **Remaining:** `--live` cannot run until T7's CLI exists; it says so and exits 2. Once T4 and
     T7 land, `--live` is the acceptance test for the walk (R8).

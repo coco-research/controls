@@ -779,12 +779,12 @@ dirty-check must run on repositories only, or it reports somebody else's files.
 the port is judged against was one `rm` from unreproducible. `reference/PINNED.json` now
 records its sha256 (`ecef65ff...5c3918fa`), byte count (21269) and mtime, plus the pyobjc
 version - because observation behaviour depends on the binding and the binding is not in the
-script's hash. `reference/vendor/ax.py` is a **byte-identical** copy (`cmp` clean), so the
-spec travels with the repo. Every harness mode re-verifies both hashes before observing
+script's hash. `reference/vendor/ax.py` was originally committed as a **byte-identical** copy (`cmp` clean; since retired, recoverable at `d74d94d3`, sha256 preserved in `reference/PINNED.json`), so the
+spec originally traveled with the repo. Every harness mode re-verifies both hashes before observing
 anything, and refuses with *the specification moved* instead of reporting the port as broken.
 Verified by moving the file on purpose: exit 2, nothing observed.
 
-**2. There was no way to measure parity.** `scripts/parity` has three modes, and the split is
+**2. There was no way to measure parity.** `scripts/parity` (since retired, sha256 `e38c44f5...591d50b`, recoverable at `9a46ac8c`) had three modes, and the split is
 deliberate: `--capture` freezes a screen **with the state that produced it**; `--check`
 re-observes and diffs, so a regression is a failed diff rather than a feeling; `--live` runs
 both implementations back to back and is the mode R8 actually asks for (it needs T7's CLI,
@@ -863,7 +863,7 @@ compiling around it. 18 new tests, 77 in the workspace.
 Rule R2's messaging timeout is the reason that is a slow walk rather than a hung process.
 
 **What is still missing from the port, stated rather than implied:** the executor (T6) and the
-CLI (T7). Until T7 exists, `scripts/parity --live` runs the walk through
+CLI (T7). Until T7 exists, the retired `scripts/parity --live` ran the walk through
 `crates/jev-ax/examples/walk.rs`, which prints the reference's JSON shape. That example is the
 stand-in, not the interface.
 
@@ -1039,7 +1039,8 @@ cautions from their docs: a tuned archive reports `confidence` as `None` (the ca
 is not updated by a fine-tune), and non-English calls were measured at 0.0 confidence, so the
 score is English-only in practice.
 
-**The scripts are kept at `docs/spikes/needle3/`** so the measurement can be repeated instead
+**The spike write-up is kept at `docs/spikes/needle3/`** (the three Python scripts are retired;
+SHA-256s and recovery commit `d74d94d3` are in its README) so the measurement can be audited instead
 of believed.
 
 ---
@@ -1060,7 +1061,7 @@ element["options"].append({"index": target, "label": action["label"],
                            "value": action["value"]})
 ```
 
-`action["value"]` is a hard index. `reference/vendor/ax.py:331-332` emits `value` only when
+`action["value"]` is a hard index. The pinned reference `ax.py:331-332` (sha256 in `reference/PINNED.json`, vendored copy retired) emits `value` only when
 the element has one (`if value:`), and the Rust port copies that faithfully at
 `crates/jev-ax/examples/walk.rs:127`. An `AXPopUpButton` whose `AXValue` is empty therefore
 raises `KeyError: 'value'` before Jev is ever asked anything.
@@ -1110,8 +1111,8 @@ same trap a third time. It has to be a float.
 
 **What fixed it here, and why it is not upstream.** `jev_ultrafast` is
 `browser-use/jev-ultrafast`, a third-party public repository this machine has **READ**-only
-access to, and it is the file `reference/PINNED.json` pins by sha256 with `scripts/parity`
-checking both copies before it runs. Editing it would break the pin. So the same move
+access to, and it is the file `reference/PINNED.json` pins by sha256 (`scripts/parity` previously
+checked both copies before running; since retired). Editing it would break the pin. So the same move
 `jev-browse` already makes for its provider URL was applied: a runtime patch in
 `jev_desktop/_select_value_fix.py`, self-contained and env-gated
 (`JEV_FIX_SELECT_VALUE`, `JEV_FIX_BLOCKED_ROW`).
