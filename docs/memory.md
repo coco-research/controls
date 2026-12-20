@@ -1039,7 +1039,8 @@ cautions from their docs: a tuned archive reports `confidence` as `None` (the ca
 is not updated by a fine-tune), and non-English calls were measured at 0.0 confidence, so the
 score is English-only in practice.
 
-**The scripts are kept at `docs/spikes/needle3/`** so the measurement can be repeated instead
+**The spike write-up is kept at `docs/spikes/needle3/`** (the three Python scripts are retired;
+SHA-256s and recovery commit `d74d94d3` are in its README) so the measurement can be audited instead
 of believed.
 
 ---
