@@ -35,7 +35,7 @@
 //!    same node (`ax.py:272-273`), so its `elements_seen` is double the nodes it walked and
 //!    its effective node cap is half of `MAX_NODES`. That is preserved in the reference and
 //!    fixed here, deliberately and with the harness encoding it:
-//!    `scripts/parity --live` asserts `ref.elements_seen == 2 * port.nodes_seen`. Keeping
+//!    the retired `scripts/parity --live` asserted `ref.elements_seen == 2 * port.nodes_seen`. Keeping
 //!    the doubled counter would have reproduced a measurement bug in new code; halving the
 //!    cap silently would have been a divergence nobody could see.
 //!

@@ -54,7 +54,8 @@ objc2-foundation = { version = "0.3", default-features = false, features = [
     "NSEnumerator",
 ] }
 
-# The walk example prints ONE JSON object for `scripts/parity --live`, and a real screen's
+# The walk example prints ONE JSON object matching the historical `scripts/parity --live`
+# schema (script retired), and a real screen's
 # labels contain quotes, backslashes and newlines. Hand-rolled JSON is a bug farm there, and a
 # bug in the emitter would be reported as a walk divergence.
 #
