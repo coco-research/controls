@@ -1,9 +1,9 @@
 //! Print one observation of an app as a single JSON object, in the reference's shape.
 //!
-//! This is the port's side of `scripts/parity --live <app> --port-cmd ...`, which is rule R8's
-//! acceptance test: it runs the Python reference and this port on the same app, back to back,
-//! and diffs the two tables key by key. The shape here is therefore not a display choice - it
-//! is the interface the harness reads:
+//! This was the port's side of the retired `scripts/parity --live <app> --port-cmd ...` harness, rule R8's
+//! acceptance test: it ran the Python reference and this port on the same app, back to back,
+//! and diffed the two tables key by key. The shape here is therefore not a display choice - it
+//! is the interface the retired harness read:
 //!
 //! ```text
 //! {"app":..., "title":..., "fingerprint":..., "nodes_seen":N, "hidden":N, "truncated":bool,
@@ -12,7 +12,7 @@
 //! ```
 //!
 //! `elements_seen` on the reference's side is its own counter, which increments twice per node
-//! (`ax.py:272-273`), so the harness expects exactly twice this port's `nodes_seen`. That is
+//! (`ax.py:272-273`), so the retired harness expected exactly twice this port's `nodes_seen`. That is
 //! why the field is named differently here rather than quietly matching.
 //!
 //! The extra keys on an element - `value`, `typeable`, `current_value`, `options`, `selected`,

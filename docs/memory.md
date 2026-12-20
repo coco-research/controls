@@ -784,7 +784,7 @@ spec originally traveled with the repo. Every harness mode re-verifies both hash
 anything, and refuses with *the specification moved* instead of reporting the port as broken.
 Verified by moving the file on purpose: exit 2, nothing observed.
 
-**2. There was no way to measure parity.** `scripts/parity` has three modes, and the split is
+**2. There was no way to measure parity.** `scripts/parity` (since retired, sha256 `e38c44f5...591d50b`, recoverable at `9a46ac8c`) had three modes, and the split is
 deliberate: `--capture` freezes a screen **with the state that produced it**; `--check`
 re-observes and diffs, so a regression is a failed diff rather than a feeling; `--live` runs
 both implementations back to back and is the mode R8 actually asks for (it needs T7's CLI,
@@ -863,7 +863,7 @@ compiling around it. 18 new tests, 77 in the workspace.
 Rule R2's messaging timeout is the reason that is a slow walk rather than a hung process.
 
 **What is still missing from the port, stated rather than implied:** the executor (T6) and the
-CLI (T7). Until T7 exists, `scripts/parity --live` runs the walk through
+CLI (T7). Until T7 exists, the retired `scripts/parity --live` ran the walk through
 `crates/jev-ax/examples/walk.rs`, which prints the reference's JSON shape. That example is the
 stand-in, not the interface.
 
@@ -1111,8 +1111,8 @@ same trap a third time. It has to be a float.
 
 **What fixed it here, and why it is not upstream.** `jev_ultrafast` is
 `browser-use/jev-ultrafast`, a third-party public repository this machine has **READ**-only
-access to, and it is the file `reference/PINNED.json` pins by sha256 with `scripts/parity`
-checking both copies before it runs. Editing it would break the pin. So the same move
+access to, and it is the file `reference/PINNED.json` pins by sha256 (`scripts/parity` previously
+checked both copies before running; since retired). Editing it would break the pin. So the same move
 `jev-browse` already makes for its provider URL was applied: a runtime patch in
 `jev_desktop/_select_value_fix.py`, self-contained and env-gated
 (`JEV_FIX_SELECT_VALUE`, `JEV_FIX_BLOCKED_ROW`).

@@ -11,7 +11,8 @@
   "pinned": "2026-09-20",
 
   "under_version_control": false,
-  "why_vendored": "Historical provenance record: the vendored Python copy (`reference/vendor/ax.py`) has been retired from this Rust workspace while preserving the pinned digest, metadata, and JSON fixtures under `reference/fixtures/` (`scripts/parity` remains untouched for a follow-up PR).",
+  "why_vendored": "Historical provenance record: the vendored Python copy (`reference/vendor/ax.py`) and legacy `scripts/parity` harness have been retired from this Rust workspace while preserving the pinned digest, metadata, and JSON fixtures under `reference/fixtures/`.",
+  "parity_script_retired": "scripts/parity (removed; pre-removal sha256 e38c44f5ddcaf6251966bae0d4367888ef952a2dba08ee3d72956d430591d50b, recoverable at 9a46ac8c)",
 
   "measured_on": {
     "macOS": "26.5.2 (25F84)",
@@ -30,5 +31,5 @@
     "handling": "Preserved in the reference, never edited. The harness asserts the port reports exactly half and records `truncated` separately, so the divergence is visible in every diff rather than hidden by a matching counter."
   },
 
-  "how_to_verify": "cargo test --locked --workspace (reference/vendor/ax.py retired; historical fixtures in reference/fixtures/ and sha256 above preserved; scripts/parity held for follow-up)"
+  "how_to_verify": "cargo test --locked --workspace (reference/vendor/ax.py and scripts/parity retired; historical fixtures in reference/fixtures/ and sha256 above preserved; recover scripts/parity at 9a46ac8c)"
 }
