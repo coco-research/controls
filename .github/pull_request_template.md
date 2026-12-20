@@ -19,7 +19,7 @@
   Paste the real command and its real output. Not a summary of it.
 
   For a pure change:      cargo test --workspace        (and the pass count)
-  For an AX behaviour:    the parity harness diff against the Python reference
+  For an AX behaviour:    cargo test --locked -p jev-ax and cargo run --example walk -p jev-ax -- --app Finder --json
   For a UI change:        a screenshot or a measured number
 -->
 
