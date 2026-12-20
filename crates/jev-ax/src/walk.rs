@@ -1,6 +1,6 @@
 //! The walk: one observation of an app's accessibility tree (task T4).
 //!
-//! This is `observe()` ported from the pinned reference (`reference/vendor/ax.py:239-389`).
+//! This is `observe()` ported from the pinned reference (`ax.py:239-389`, sha256 `ecef65ff2ed12c9598a5a12379cc3c60756e004b2df1c7652ceab6425c3918fa` in `reference/PINNED.json`; vendored copy retired).
 //! It is the most load-bearing piece of the crate: the decision layer picks an index out of
 //! what this returns, the executor resolves that index back to an element, and the repeat
 //! guard (rule R5) compares its fingerprint. A walk that is subtly wrong is therefore not

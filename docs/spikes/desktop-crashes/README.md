@@ -13,7 +13,7 @@ in **any** app whose accessibility tree holds a popupbutton or a menubutton. Two
 behind the other.
 
 **Crash 1, upstream.** `jev_ultrafast/model.py:76` indexes `action["value"]` directly. The
-desktop producer emits `value` only when the element has one (`reference/vendor/ax.py:331-332`,
+desktop producer emits `value` only when the element has one (pinned reference `ax.py:331-332`, sha256 in `reference/PINNED.json`, vendored copy retired;
 and `crates/jev-ax/examples/walk.rs:127` copies that faithfully). An `AXPopUpButton` with an
 empty `AXValue` raises `KeyError: 'value'` before Jev is asked anything.
 

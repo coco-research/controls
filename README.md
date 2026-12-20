@@ -114,7 +114,7 @@ crates/jev-ax/       the accessibility layer: walk.rs (done), execute.rs (T6), a
 crates/jev-config/   one settings file, the menu, and doctor
 crates/jev-voice/    the hook: decide() is pure, main.rs acts
 scripts/             parity, repo-check, standard-sync, voice-hook, usage-check, install-voice-hook.sh
-reference/           the pinned specification, its vendored copy, and parity fixtures
+reference/           the pinned specification metadata and historical parity fixtures
 docs/                prd, architecture, rules, design, tasks, memory, handoff, repo-playbook.html
 docs/spikes/         time-boxed investigations, kept so their measurements can be repeated
 docs/readme/         README assets (Coco Research company mark)
