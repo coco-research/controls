@@ -33,8 +33,8 @@ The live board. Every PR updates this file.
   - `Element` gained `options`, `current_value`, `selected` and `checked`, because parity
     compares an element key by key and the reference emits them. The fingerprint is unchanged.
 - [ ] **T5 - The parity harness** - `scripts/parity`, and the specification is now pinned.
-  - **Done:** the spec is pinned and vendored (`reference/PINNED.json`, `reference/vendor/ax.py`,
-    byte-identical, hash-checked before every run), three modes exist (`--capture`, `--check`,
+  - **Done:** the spec is pinned (`reference/PINNED.json`, historical sha256 preserved; vendored
+    copy `reference/vendor/ax.py` retired, recoverable at `d74d94d3`), three modes exist (`--capture`, `--check`,
     `--live`), and three fixtures are committed. `--check` passes against a real capture: the
     reference observed Finder minutes apart and produced an identical table, fingerprint included.
   - **Remaining:** `--live` cannot run until T7's CLI exists; it says so and exits 2. Once T4 and

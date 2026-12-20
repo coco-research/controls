@@ -779,8 +779,8 @@ dirty-check must run on repositories only, or it reports somebody else's files.
 the port is judged against was one `rm` from unreproducible. `reference/PINNED.json` now
 records its sha256 (`ecef65ff...5c3918fa`), byte count (21269) and mtime, plus the pyobjc
 version - because observation behaviour depends on the binding and the binding is not in the
-script's hash. `reference/vendor/ax.py` is a **byte-identical** copy (`cmp` clean), so the
-spec travels with the repo. Every harness mode re-verifies both hashes before observing
+script's hash. `reference/vendor/ax.py` was originally committed as a **byte-identical** copy (`cmp` clean; since retired, recoverable at `d74d94d3`, sha256 preserved in `reference/PINNED.json`), so the
+spec originally traveled with the repo. Every harness mode re-verifies both hashes before observing
 anything, and refuses with *the specification moved* instead of reporting the port as broken.
 Verified by moving the file on purpose: exit 2, nothing observed.
 
@@ -1060,7 +1060,7 @@ element["options"].append({"index": target, "label": action["label"],
                            "value": action["value"]})
 ```
 
-`action["value"]` is a hard index. `reference/vendor/ax.py:331-332` emits `value` only when
+`action["value"]` is a hard index. The pinned reference `ax.py:331-332` (sha256 in `reference/PINNED.json`, vendored copy retired) emits `value` only when
 the element has one (`if value:`), and the Rust port copies that faithfully at
 `crates/jev-ax/examples/walk.rs:127`. An `AXPopUpButton` whose `AXValue` is empty therefore
 raises `KeyError: 'value'` before Jev is ever asked anything.
